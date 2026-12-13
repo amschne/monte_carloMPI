@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+
+# Unpacked from Bohren_and_Huffman_1983_Mie_solver_data.tar.gz
+inputdata/
+
+# Model output
+monte_carlo_results/
