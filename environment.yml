@@ -10,5 +10,4 @@ dependencies:
   - ipython
   - pandas
   - mpi4py
-prefix: $HOME/miniconda2/envs/monte_carlo
 

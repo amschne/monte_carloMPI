@@ -35,7 +35,7 @@ class MonteCarloData(object):
             file_path = os.path.join(data_dir, name)
             
             print('Reading %s...  wait just a second!' % file_path)
-            data = pd.read_csv(file_path, delim_whitespace=True)
+            data = pd.read_csv(file_path, sep=r'\s+')
         
             data_dict[rds_snw][wvl0] = data
             
@@ -222,7 +222,7 @@ class MonteCarloData(object):
                 plt.show()
             plt.close()
     
-        '''    
+        r'''    
         # plot albedo
         plt.figure()
         for i, wvl0 in enumerate(wvl0_list):
@@ -314,7 +314,7 @@ class MonteCarloData(object):
         print(' ')
 
 def get_args():
-    config = configparser.SafeConfigParser()
+    config = configparser.ConfigParser()
     config_file = 'config.ini'
     config.read(config_file)
     
@@ -371,7 +371,7 @@ def read_data(args, file_list):
         
         file_path = os.path.join(data_dir, name)
         print(file_path)
-        data = pd.read_csv(file_path, delim_whitespace=True)
+        data = pd.read_csv(file_path, sep=r'\s+')
         
         data_dict[rds_snw][wvl0] = data
     

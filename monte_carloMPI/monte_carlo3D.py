@@ -13,7 +13,7 @@ import argparse
 import math
 import numpy as np
 from scipy import interpolate
-from scipy.io import netcdf
+from scipy.io import netcdf_file
 from matplotlib import pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D
 
@@ -506,7 +506,7 @@ class MonteCarlo(object):
         # snow optics:
         fi_name = 'ice_wrn_%04d.nc' % rds_snw
         fi = os.path.join(self.optics_dir, 'mie', 'snicar', fi_name)
-        snow_optics = netcdf.netcdf_file(fi, 'r')
+        snow_optics = netcdf_file(fi, 'r')
         
         wvl_in = snow_optics.variables['wvl']
         ssa_in = snow_optics.variables['ss_alb']
@@ -664,7 +664,7 @@ class MonteCarlo(object):
             returns ssa_imp and ext_cff_mss_imp
         """
         fi_imp = os.path.join(self.optics_dir, 'mie', 'snicar', self.fi_imp)
-        impurity_optics = netcdf.netcdf_file(fi_imp, 'r')
+        impurity_optics = netcdf_file(fi_imp, 'r')
         
         wvl_in_imp = impurity_optics.variables['wvl']
         ssa_in_imp = impurity_optics.variables['ss_alb']
@@ -1627,7 +1627,7 @@ class MonteCarlo(object):
                     txt_file.write('condition wvn[um^-1] theta_n phi_n n_scat '
                                    'path_length[m], snow_depth[m]\n')
                     for i, answer in enumerate(all_answers):
-                        txt_file.write('%d %r %r %r %d %r %r\n' % (answer[0],
+                        txt_file.write('%d %s %s %s %d %s %s\n' % (answer[0],
                                                                    answer[1],
                                                                    answer[2], 
                                                                    answer[3],
@@ -1639,7 +1639,7 @@ class MonteCarlo(object):
                                    'path_length[m], snow_depth[m], Q_n, '
                                    'U_n, V_n\n')
                     for i, answer in enumerate(all_answers):
-                        txt_file.write('%d %r %r %r %d %r %r %r %r %r\n'
+                        txt_file.write('%d %s %s %s %d %s %s %s %s %s\n'
                                        % (answer[0], answer[1], answer[2],
                                           answer[3], answer[4], answer[5],
                                           answer[6], answer[7][1],
@@ -1778,7 +1778,7 @@ class MonteCarlo(object):
     def get_model_args(self):    
         """ Specify model kwargs at run time or get values from config.ini
         """  
-        config = configparser.SafeConfigParser()
+        config = configparser.ConfigParser()
         #data_dir = os.path.join(os.getcwd(), 'data')
         #config_file = os.path.join(data_dir, 'config.ini')
         config_file = 'config.ini'
