@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article below."
+title: "monte_carloMPI: Monte Carlo model of multiple scattering in snowpack"
+abstract: >-
+  Monte Carlo model that simulates photon pathways in 3D through idealized
+  snowpacks of ice particles in air, parallelized with MPI, to estimate
+  bidirectional reflectance for a given snow grain size.
+authors:
+  - family-names: Schneider
+    given-names: Adam M.
+  - family-names: Schneider
+    given-names: Jordan
+  - family-names: Flanner
+    given-names: Mark
+version: 1.0.0
+date-released: 2023-06-23
+repository-code: "https://github.com/amschne/monte_carloMPI"
+keywords:
+  - snow
+  - radiative transfer
+  - Monte Carlo
+  - bidirectional reflectance
+  - MPI
+preferred-citation:
+  type: article
+  title: "Monitoring of snow surface near-infrared bidirectional reflectance factors with added light-absorbing particles"
+  authors:
+    - family-names: Schneider
+      given-names: Adam
+    - family-names: Flanner
+      given-names: Mark
+    - family-names: De Roo
+      given-names: Roger
+    - family-names: Adolph
+      given-names: Alden
+  journal: "The Cryosphere"
+  volume: 13
+  start: 1753
+  end: 1766
+  year: 2019
+  doi: "10.5194/tc-13-1753-2019"
