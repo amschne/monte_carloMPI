@@ -1,0 +1,58 @@
+name: smoke-test
+
+on:
+  push:
+    branches: [develop]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash -el {0}
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: environment.yml
+          environment-name: monte_carloMPI
+          cache-environment: true
+
+      - name: Unpack Mie solver data
+        run: tar -xzf Bohren_and_Huffman_1983_Mie_solver_data.tar.gz
+
+      - name: Run a small simulation on 2 MPI tasks
+        run: |
+          sed -i 's/n_photon = 10000/n_photon = 500/' monte_carlo3D-run.py
+          mpirun -np 2 --oversubscribe python monte_carlo3D-run.py
+
+      - name: Check output file
+        run: |
+          out=$(ls monte_carlo_results/sphere/*.txt)
+          echo "$out"
+          test "$(wc -l < "$out")" -eq 501
+          ! grep -q 'np\.' "$out"
+
+      - name: Post-process results
+        run: |
+          mkdir -p figures
+          python post_processing.py --output_dir monte_carlo_results/sphere \
+            --save_figs --save_dir figures --fig_format png \
+            $(ls monte_carlo_results/sphere/*.txt | xargs)
+          ls figures/*.png
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smoke-test-results
+          path: |
+            monte_carlo_results/
+            figures/
